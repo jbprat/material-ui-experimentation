@@ -1,4 +1,4 @@
-import { Box } from "@mui/material";
+import { Box, Container } from "@mui/material";
 import { useState } from "react";
 import "./App.css";
 import Pokemons from "./assets/pokemons.json";
@@ -9,10 +9,12 @@ function App() {
   const [count, setCount] = useState(0);
 
   return (
-    <Box sx={{ flexGrow: 1 }}>
-      <Header />
-      <Body data={Pokemons} />
-    </Box>
+    <Container>
+      <Box sx={{ flexGrow: 1 }}>
+        <Header />
+        <Body data={Pokemons} />
+      </Box>
+    </Container>
   );
 }
 

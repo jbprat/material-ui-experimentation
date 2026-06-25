@@ -5,10 +5,11 @@ import type { Pokemon } from "../Body";
 
 type PokemonCardProps = {
   pokemon: Pokemon;
+  onCardClick: (id: number) => void;
 };
 
-const PokemonCard = ({ pokemon }: PokemonCardProps) => (
-  <Card variant="outlined">
+const PokemonCard = ({ pokemon, onCardClick, handlePopupClose }: PokemonCardProps) => (
+  <Card variant="outlined" onClick={() => onCardClick(pokemon.id)}>
     <CardContent>
       <Typography gutterBottom sx={{ color: "text.secondary", fontSize: 14 }}>
         {pokemon.name}

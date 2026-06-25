@@ -1,4 +1,7 @@
+import { Grid } from "@mui/material";
+import { useState } from "react";
 import PokemonCard from "./pokemon/PokemonCard";
+import PokemonDetail from "./pokemon/PokemonDetail";
 
 type Evolution = {
   name: string;
@@ -19,11 +22,22 @@ type BodyProps = {
 };
 
 function Body({ data }: BodyProps) {
+  const [selectedPokemon, setSelectedPokemon] = useState<Pokemon | undefined>();
+  console.log(selectedPokemon);
+
+  const handleCardClick = (id) => setSelectedPokemon(data.find((pokemon) => pokemon.id === id));
+  const handlePopupClose = () => setSelectedPokemon(undefined);
+
   return (
     <>
-      {data.map((pokemon) => (
-        <PokemonCard pokemon={pokemon} />
-      ))}
+      <Grid container spacing={2}>
+        {data.map((pokemon) => (
+          <Grid size={4}>
+            <PokemonCard pokemon={pokemon} onCardClick={handleCardClick} />
+          </Grid>
+        ))}
+      </Grid>
+      {selectedPokemon && <PokemonDetail pokemon={selectedPokemon} handlePopupClose={handlePopupClose} />}
     </>
   );
 }
